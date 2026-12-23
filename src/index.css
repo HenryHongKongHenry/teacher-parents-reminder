@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Zen Maru Gothic", "Noto Sans TC", "PingFang HK", "PingFang TC", "Hiragino Sans CNS", "Microsoft JhengHei", sans-serif;
+  --font-display: "Zen Maru Gothic", "Noto Sans TC", "PingFang HK", sans-serif;
+  --color-cream: #FFFDF7;
+  --color-cream-border: #F3ECE1;
+  --color-ink: #3B3028;
+  --color-ink-muted: #786B5E;
+  --color-sunny: #FFB830;
+  --color-sunny-soft: #FFF3D6;
+  --color-mint: #52C498;
+  --color-peach: #FF7A7A;
+  --color-sky: #5BB5FF;
+  --color-lavender: #A78BFA;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    color: var(--color-ink);
+    background-color: #F6F0E4;
+    font-size: 15px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: 0.01em;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+}
+
+/* Soft storybook card utility */
+.cute-card {
+  background-color: #FFFFFF;
+  border: 1.5px solid #F3ECE1;
+  border-radius: 1.5rem;
+  box-shadow: 0 6px 20px -8px rgba(120, 95, 65, 0.12);
+}
+
+/* Smooth bottom sheet and toast animations */
+@keyframes sheetUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-sheet-up {
+  animation: sheetUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out forwards;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

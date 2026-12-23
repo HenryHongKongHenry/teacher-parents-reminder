@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#14213D" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+  <rect width="600" height="800" fill="#F1F5F9"/>
+  <rect x="36" y="28" width="528" height="744" rx="12" fill="#FFFFFF" filter="url(#shadow)"/>
+  <!-- Top PDF Header Bar -->
+  <rect x="36" y="28" width="528" height="58" rx="12" fill="#DC2626"/>
+  <rect x="36" y="70" width="528" height="16" fill="#DC2626"/>
+  <text x="64" y="65" fill="#FFFFFF" font-family="Noto Sans TC, PingFang HK, sans-serif" font-size="20" font-weight="700">PDF 電子回條存檔</text>
+  <text x="536" y="64" text-anchor="end" fill="#FEE2E2" font-family="Noto Sans TC, sans-serif" font-size="15" font-weight="500">第 1 / 1 頁</text>
+
+  <!-- School Header -->
+  <text x="300" y="138" text-anchor="middle" fill="#14213D" font-family="Noto Sans TC, PingFang HK, sans-serif" font-size="26" font-weight="900">香港博文小學</text>
+  <text x="300" y="166" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="13" letter-spacing="1.5">PO MAN PRIMARY SCHOOL · HONG KONG</text>
+  <line x1="76" y1="186" x2="524" y2="186" stroke="#CBD5E1" stroke-width="2"/>
+
+  <!-- Document Title -->
+  <rect x="130" y="206" width="340" height="42" rx="8" fill="#EFF6FF"/>
+  <text x="300" y="234" text-anchor="middle" fill="#1D4ED8" font-family="Noto Sans TC, PingFang HK, sans-serif" font-size="20" font-weight="700">【電子家長回條 · 已簽署】</text>
+
+  <!-- Content Rows -->
+  <text x="76" y="290" fill="#1E293B" font-family="Noto Sans TC, PingFang HK, sans-serif" font-size="18" font-weight="700">通告項目：冬季流感疫苗接種同意書</text>
+  <text x="76" y="328" fill="#475569" font-family="Noto Sans TC, PingFang HK, sans-serif" font-size="16">敬啟者：本人已知悉有關學校安排之醫療團隊到校</text>
+  <text x="76" y="356" fill="#475569" font-family="Noto Sans TC, PingFang HK, sans-serif" font-size="16">接種季節性流感疫苗詳情，回覆如下：</text>
+
+  <!-- Checkboxes -->
+  <rect x="76" y="392" width="26" height="26" rx="5" fill="#0F5C7E"/>
+  <path d="M82 405 L88 411 L97 398" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="116" y="411" fill="#14213D" font-family="Noto Sans TC, PingFang HK, sans-serif" font-size="18" font-weight="700">本人同意敞子弟參加是次校內接種安排。</text>
+
+  <rect x="76" y="438" width="26" height="26" rx="5" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+  <text x="116" y="457" fill="#64748B" font-family="Noto Sans TC, PingFang HK, sans-serif" font-size="17">本人不同意敞子弟參加，將自行安排。</text>
+
+  <!-- Student Details Box -->
+  <rect x="76" y="500" width="448" height="172" rx="10" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="100" y="538" fill="#475569" font-family="Noto Sans TC, sans-serif" font-size="16">班別：<tspan fill="#14213D" font-weight="700">3B 班</tspan>　　學號：<tspan fill="#14213D" font-weight="700">14</tspan></text>
+  <text x="100" y="576" fill="#475569" font-family="Noto Sans TC, sans-serif" font-size="16">學生姓名：<tspan fill="#14213D" font-weight="700">陳樂天（Chan Lok Tin）</tspan></text>
+  <text x="100" y="616" fill="#475569" font-family="Noto Sans TC, sans-serif" font-size="16">家長簽署：<tspan fill="#1D4ED8" font-weight="700" font-size="22" font-style="italic">陳家豪</tspan></text>
+  <text x="100" y="652" fill="#64748B" font-family="Noto Sans TC, sans-serif" font-size="15">電子簽署確認編號：PMPS-2026-3B14-OK</text>
+
+  <!-- Verified Stamp -->
+  <g transform="translate(415, 625) rotate(-12)">
+    <rect x="0" y="0" width="110" height="44" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="2.5"/>
+    <text x="55" y="29" text-anchor="middle" fill="#047857" font-family="Noto Sans TC, sans-serif" font-size="18" font-weight="900">家長已簽</text>
+  </g>
+
+  <text x="300" y="738" text-anchor="middle" fill="#94A3B8" font-family="Noto Sans TC, sans-serif" font-size="13">家校通系統自動產生電子存檔 · 供校方及家長查閱</text>
+</svg>
