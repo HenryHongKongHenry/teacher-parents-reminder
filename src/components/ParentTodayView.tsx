@@ -93,16 +93,21 @@ export function ParentTodayView({
     )
 
   return (
-    <div className="space-y-5 pb-4">
-      {/* 1. 可愛天氣與返學提示卡（香港天文台官方 API） */}
-      <WeatherCard
-        weather={weather}
-        isLoading={isWeatherLoading}
-        onRefresh={onRefreshWeather}
-      />
+    <div className="grid grid-cols-1 gap-5 pb-4 lg:grid-cols-12 lg:items-start lg:gap-6">
+      {/* 1. 可愛天氣與返學提示卡（電腦版左欄上方） */}
+      <div className="lg:col-span-5">
+        <WeatherCard
+          weather={weather}
+          isLoading={isWeatherLoading}
+          onRefresh={onRefreshWeather}
+        />
+      </div>
 
-      {/* 2. 未交通告提醒區（未來 14 日內到期且未交，置頂顯示） */}
-      <section aria-labelledby="heading-urgent-notices">
+      {/* 2. 未交通告提醒區（手機版緊接天氣；電腦版右欄獨立顯示） */}
+      <section
+        aria-labelledby="heading-urgent-notices"
+        className="lg:col-span-7 lg:row-span-3"
+      >
         <div className="mb-3 flex items-center justify-between">
           <h1
             id="heading-urgent-notices"
@@ -209,8 +214,8 @@ export function ParentTodayView({
         )}
       </section>
 
-      {/* 3. 就嚟到嘅活動（未來 14 日內學校活動同假期倒數） */}
-      <section aria-labelledby="heading-upcoming-events">
+      {/* 3. 就嚟到嘅活動（電腦版左欄中段） */}
+      <section aria-labelledby="heading-upcoming-events" className="lg:col-span-5">
         <div className="mb-3 flex items-center justify-between">
           <h2
             id="heading-upcoming-events"
@@ -299,12 +304,14 @@ export function ParentTodayView({
         )}
       </section>
 
-      {/* 4. 每日定時推播開關（06:00 / 18:00 HKT） */}
-      <PushReminderCard
-        userId={userId}
-        onNotify={onNotify}
-        autoPopupIosGuide
-      />
+      {/* 4. 每日定時推播開關（電腦版左欄下方） */}
+      <div className="lg:col-span-5">
+        <PushReminderCard
+          userId={userId}
+          onNotify={onNotify}
+          autoPopupIosGuide
+        />
+      </div>
     </div>
   )
 }

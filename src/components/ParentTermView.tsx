@@ -309,8 +309,8 @@ export function ParentTermView({
       </div>
 
       {viewMode === 'calendar' ? (
-        <div className="space-y-4">
-          <div className="cute-card p-4">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start lg:gap-6">
+          <div className="cute-card p-4 lg:col-span-7 lg:p-6">
             <div className="mb-4 flex items-center justify-between">
               <button
                 id="btn-cal-prev"
@@ -359,10 +359,10 @@ export function ParentTermView({
               ))}
             </div>
 
-            <div className="grid grid-cols-7 gap-1">
+            <div className="grid grid-cols-7 gap-1 lg:gap-1.5">
               {calendarDays.map((cell, idx) => {
                 if (!cell.iso || cell.dayNum === null) {
-                  return <div key={`empty-${idx}`} className="h-12" />
+                  return <div key={`empty-${idx}`} className="h-12 lg:h-14" />
                 }
 
                 const dayEvts = eventsByDate.get(cell.iso) ?? []
@@ -375,7 +375,7 @@ export function ParentTermView({
                     key={cell.iso}
                     type="button"
                     onClick={() => setSelectedDateISO(cell.iso!)}
-                    className={`flex h-12 flex-col items-center justify-center rounded-2xl transition active:scale-95 ${
+                    className={`flex h-12 flex-col items-center justify-center rounded-2xl transition active:scale-95 lg:h-14 ${
                       isSelected
                         ? 'bg-[#3B3028] text-white shadow-xs'
                         : isToday
@@ -383,7 +383,7 @@ export function ParentTermView({
                           : 'text-[#3B3028] hover:bg-[#FFFDF7]'
                     }`}
                   >
-                    <span className="text-[15px] leading-none font-black">
+                    <span className="text-[15px] leading-none font-black lg:text-[16px]">
                       {cell.dayNum}
                     </span>
                     <div className="mt-1.5 flex h-2 items-center gap-0.5">
@@ -400,13 +400,16 @@ export function ParentTermView({
             </div>
           </div>
 
-          {/* Selected Date Details */}
-          <section aria-label="已選日期詳情">
+          {/* Selected Date Details (Desktop right sticky panel) */}
+          <section
+            aria-label="已選日期詳情"
+            className="lg:sticky lg:top-6 lg:col-span-5"
+          >
             <h3 className="mb-2.5 px-1 text-[17px] font-black text-[#3B3028]">
               📌 {formatShortHKDate(selectedDateISO)} 詳情
             </h3>
             {selectedDayEvents.length === 0 ? (
-              <div className="cute-card p-5 text-center text-[15px] font-medium text-[#786B5E]">
+              <div className="cute-card p-6 text-center text-[15px] font-medium text-[#786B5E]">
                 呢一日暫時冇通告截止、學校活動或假期 ☀️
               </div>
             ) : (

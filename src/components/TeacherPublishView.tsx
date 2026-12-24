@@ -260,9 +260,10 @@ export function TeacherPublishView({
         </div>
       )}
 
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
       <form
         onSubmit={(e) => void handleSubmit(e)}
-        className="cute-card space-y-4.5 p-5"
+        className="cute-card space-y-4.5 p-5 lg:sticky lg:top-6 lg:col-span-5"
       >
         <div>
           <label
@@ -553,8 +554,11 @@ export function TeacherPublishView({
         </button>
       </form>
 
-      {/* Manage Existing Events */}
-      <section aria-labelledby="heading-manage-events" className="space-y-3">
+      {/* Manage Existing Events (Desktop right column) */}
+      <section
+        aria-labelledby="heading-manage-events"
+        className="space-y-3 lg:col-span-7"
+      >
         <div className="flex items-center justify-between px-1">
           <h2
             id="heading-manage-events"
@@ -654,6 +658,7 @@ export function TeacherPublishView({
           })}
         </div>
       </section>
+      </div>
     </div>
   )
 }

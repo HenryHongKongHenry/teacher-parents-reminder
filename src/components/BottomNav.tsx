@@ -52,10 +52,10 @@ export function BottomNav({
 
     return (
       <nav
-        aria-label="家長模式主選單"
-        className="border-b border-[#F3ECE1] bg-white/95 px-2.5 py-2 backdrop-blur-md"
+        aria-label="家長模式底部導覽列"
+        className="fixed right-0 bottom-0 left-0 z-30 border-t border-[#F3ECE1] bg-white/95 px-2 pt-2 pb-[max(0.65rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden"
       >
-        <div className="grid grid-cols-4 gap-1">
+        <div className="mx-auto grid max-w-[520px] grid-cols-4 gap-1">
           {parentTabs.map((tab) => {
             const Icon = tab.icon
             const active = parentTab === tab.id
@@ -65,20 +65,20 @@ export function BottomNav({
                 id={`nav-parent-${tab.id}`}
                 type="button"
                 onClick={() => onParentTabChange(tab.id)}
-                className={`relative flex flex-col items-center justify-center rounded-2xl py-1.5 transition active:scale-95 ${
+                className={`relative flex flex-col items-center justify-center rounded-3xl py-2 transition active:scale-95 ${
                   active
-                    ? 'bg-[#FFF3D6] text-[#9C6500] shadow-2xs'
+                    ? 'bg-[#FFF3D6] text-[#9C6500]'
                     : 'text-[#786B5E] hover:bg-[#FFFDF7]'
                 }`}
               >
                 <div className="relative">
                   <Icon
-                    className={`h-5.5 w-5.5 ${active ? 'text-[#E59800]' : ''}`}
+                    className={`h-6 w-6 ${active ? 'text-[#E59800]' : ''}`}
                     strokeWidth={active ? 2.5 : 2}
                   />
                   {tab.badge !== undefined && tab.badge > 0 && (
                     <span
-                      className={`absolute -top-1.5 -right-2.5 flex h-4.5 min-w-[18px] items-center justify-center rounded-full px-1 text-[10px] font-black text-white shadow-xs ${
+                      className={`absolute -top-1.5 -right-2.5 flex h-5 min-w-[20px] items-center justify-center rounded-full px-1 text-[11px] font-black text-white shadow-xs ${
                         tab.badgeColor ?? 'bg-[#FF7A7A]'
                       }`}
                     >
@@ -115,10 +115,10 @@ export function BottomNav({
 
   return (
     <nav
-      aria-label="老師模式主選單"
-      className="border-b border-[#F3ECE1] bg-white/95 px-2.5 py-2 backdrop-blur-md"
+      aria-label="老師模式底部導覽列"
+      className="fixed right-0 bottom-0 left-0 z-30 border-t border-[#F3ECE1] bg-white/95 px-2.5 pt-2 pb-[max(0.65rem,env(safe-area-inset-bottom))] backdrop-blur-md md:hidden"
     >
-      <div className="grid grid-cols-3 gap-1.5">
+      <div className="mx-auto grid max-w-[520px] grid-cols-3 gap-1.5">
         {teacherTabs.map((tab) => {
           const Icon = tab.icon
           const active = teacherTab === tab.id
@@ -128,19 +128,19 @@ export function BottomNav({
               id={`nav-teacher-${tab.id}`}
               type="button"
               onClick={() => onTeacherTabChange(tab.id)}
-              className={`relative flex flex-col items-center justify-center rounded-2xl py-1.5 transition active:scale-95 ${
+              className={`relative flex flex-col items-center justify-center rounded-3xl py-2 transition active:scale-95 ${
                 active
-                  ? 'bg-[#FFF3D6] text-[#9C6500] shadow-2xs'
+                  ? 'bg-[#FFF3D6] text-[#9C6500]'
                   : 'text-[#786B5E] hover:bg-[#FFFDF7]'
               }`}
             >
               <div className="relative">
                 <Icon
-                  className={`h-5.5 w-5.5 ${active ? 'text-[#E59800]' : ''}`}
+                  className={`h-6 w-6 ${active ? 'text-[#E59800]' : ''}`}
                   strokeWidth={active ? 2.5 : 2}
                 />
                 {tab.badge !== undefined && tab.badge > 0 && (
-                  <span className="absolute -top-1.5 -right-2.5 flex h-4.5 min-w-[18px] items-center justify-center rounded-full bg-[#FF7A7A] px-1 text-[10px] font-black text-white shadow-xs">
+                  <span className="absolute -top-1.5 -right-2.5 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#FF7A7A] px-1 text-[11px] font-black text-white shadow-xs">
                     {tab.badge}
                   </span>
                 )}

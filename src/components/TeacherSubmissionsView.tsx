@@ -5,6 +5,7 @@ import {
   CheckCircle2,
   ChevronRight,
   Clock,
+  ExternalLink,
   Eye,
   FileText,
   Image as ImageIcon,
@@ -50,6 +51,7 @@ export function TeacherSubmissionsView({
 }: TeacherSubmissionsViewProps) {
   const [selectedClassId, setSelectedClassId] = useState<string>('all')
   const [selectedNoticeId, setSelectedNoticeId] = useState<string | null>(null)
+  const [inlinePreviewSubId, setInlinePreviewSubId] = useState<string | null>(null)
   const [rosterFilter, setRosterFilter] = useState<RosterFilter>('all')
   const [remindedKeys, setRemindedKeys] = useState<Set<string>>(() => new Set())
   const [confirmingId, setConfirmingId] = useState<string | null>(null)
@@ -220,7 +222,25 @@ export function TeacherSubmissionsView({
           ))}
         </div>
 
-        <div className="space-y-3">
+        {(() => {
+          const activePreviewSub =
+            noticeSubs.find((s) => s.id === inlinePreviewSubId) ??
+            noticeSubs[0] ??
+            null
+          const activePreviewParent = activePreviewSub
+            ? rosterParents.find((p) => p.id === activePreviewSub.parent_id)
+            : null
+          const activePreviewStudent =
+            activePreviewParent?.student_name ||
+            activePreviewSub?.student_name ||
+            '學生'
+          const activePreviewClass = activePreviewParent?.class_id
+            ? (classById.get(activePreviewParent.class_id)?.name ?? '')
+            : ''
+
+          return (
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start lg:gap-6">
+              <div className="space-y-3 lg:col-span-6">
           {filteredParents.length === 0 ? (
             <div className="cute-card p-6 text-center text-[15px] font-bold text-[#786B5E]">
               呢個分類下暫時冇學生 ✨
@@ -303,13 +323,16 @@ export function TeacherSubmissionsView({
                         <button
                           id={`btn-teacher-preview-${sub.id}`}
                           type="button"
-                          onClick={() =>
-                            onPreviewSubmission(
-                              sub,
-                              selectedNotice.title,
-                              `${className ? `${className} · ` : ''}${studentName}`,
-                            )
-                          }
+                          onClick={() => {
+                            setInlinePreviewSubId(sub.id)
+                            if (window.innerWidth < 1024) {
+                              onPreviewSubmission(
+                                sub,
+                                selectedNotice.title,
+                                `${className ? `${className} · ` : ''}${studentName}`,
+                              )
+                            }
+                          }}
                           className="flex min-h-[44px] flex-1 items-center justify-center gap-1.5 rounded-full bg-[#EBF6FF] px-3.5 py-2 text-[15px] font-black text-[#1E75C9] transition active:scale-95 hover:bg-[#D9EEFF]"
                         >
                           {sub.file_type === 'pdf' ? (
@@ -358,7 +381,119 @@ export function TeacherSubmissionsView({
               )
             })
           )}
-        </div>
+              </div>
+
+              {/* 右欄：電腦版即時放大預覽區 */}
+              <aside
+                aria-label="電腦版檔案即時預覽"
+                className="cute-card hidden space-y-4 p-5 lg:sticky lg:top-6 lg:col-span-6 lg:block"
+              >
+                {activePreviewSub ? (
+                  <>
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-[#EBF6FF] px-3 py-1 text-[12px] font-black text-[#1E75C9]">
+                          {activePreviewSub.file_type === 'pdf'
+                            ? '📄 PDF 文件即時預覽'
+                            : '🖼️ 相片即時預覽'}
+                        </span>
+                        <h3 className="mt-2 truncate text-[19px] font-black text-[#3B3028]">
+                          {activePreviewClass ? `${activePreviewClass} · ` : ''}
+                          {activePreviewStudent}
+                        </h3>
+                        <p className="text-[13px] font-bold text-[#786B5E]">
+                          提交時間：{formatSubmittedAt(activePreviewSub.submitted_at)}
+                        </p>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onPreviewSubmission(
+                            activePreviewSub,
+                            selectedNotice.title,
+                            `${activePreviewClass ? `${activePreviewClass} · ` : ''}${activePreviewStudent}`,
+                          )
+                        }
+                        className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#F6F0E4] px-3 py-1.5 text-[12px] font-black text-[#3B3028] transition active:scale-95 hover:bg-[#EDE4D4]"
+                      >
+                        <ExternalLink className="h-3.5 w-3.5" />
+                        全螢幕放大
+                      </button>
+                    </div>
+
+                    <div className="overflow-hidden rounded-2xl border border-[#F3ECE1] bg-[#FFFDF7]">
+                      {activePreviewSub.file_type === 'pdf' ? (
+                        <iframe
+                          src={activePreviewSub.file_url}
+                          title={`${activePreviewStudent} PDF 預覽`}
+                          className="h-[440px] w-full bg-white"
+                        />
+                      ) : (
+                        <img
+                          src={activePreviewSub.file_url}
+                          alt={`${activePreviewStudent} 上傳相片`}
+                          className="max-h-[460px] w-full bg-[#FAF6EE] object-contain"
+                        />
+                      )}
+                    </div>
+
+                    {activePreviewSub.parent_note && (
+                      <p className="rounded-2xl bg-[#FFFDF7] px-3.5 py-2.5 text-[14px] font-medium text-[#786B5E]">
+                        💬 家長備註：{activePreviewSub.parent_note}
+                      </p>
+                    )}
+
+                    <div className="flex items-center gap-2.5">
+                      <a
+                        href={activePreviewSub.file_url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex min-h-[46px] items-center justify-center gap-1.5 rounded-full border border-[#F3ECE1] bg-white px-4 py-2 text-[14px] font-black text-[#3B3028] transition active:scale-95 hover:border-[#FFB830]"
+                      >
+                        <ExternalLink className="h-4 w-4" />
+                        新分頁開啟
+                      </a>
+
+                      {activePreviewSub.status === 'verified' ? (
+                        <span className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-1.5 rounded-full bg-[#EFFBF5] px-4 py-2 text-[15px] font-black text-[#2D7A5B]">
+                          <CheckCircle2 className="h-5 w-5 text-[#52C498]" />
+                          老師已收妥 ✅
+                        </span>
+                      ) : (
+                        <button
+                          type="button"
+                          disabled={confirmingId === activePreviewSub.id}
+                          onClick={() => void handleQuickConfirm(activePreviewSub.id)}
+                          className="flex min-h-[46px] flex-1 items-center justify-center gap-1.5 rounded-full bg-[#52C498] px-5 py-2 text-[15px] font-black text-white shadow-xs transition active:scale-95 hover:bg-[#41B086] disabled:opacity-60"
+                        >
+                          {confirmingId === activePreviewSub.id ? (
+                            <Loader2 className="h-4.5 w-4.5 animate-spin" />
+                          ) : (
+                            <Check className="h-5 w-5" strokeWidth={2.8} />
+                          )}
+                          確認已收妥
+                        </button>
+                      )}
+                    </div>
+                  </>
+                ) : (
+                  <div className="py-16 text-center">
+                    <p className="text-[40px]" aria-hidden="true">
+                      📂
+                    </p>
+                    <p className="mt-2 text-[17px] font-black text-[#3B3028]">
+                      暫時未有已提交的檔案
+                    </p>
+                    <p className="mt-1 text-[14px] font-medium text-[#786B5E]">
+                      家長上傳相片或 PDF 後，點選左邊學生即可在此即時放大預覽。
+                    </p>
+                  </div>
+                )}
+              </aside>
+            </div>
+          )
+        })()}
       </div>
     )
   }
@@ -404,7 +539,7 @@ export function TeacherSubmissionsView({
           </p>
         </div>
       ) : (
-        <div className="space-y-3.5">
+        <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
           {uploadNotices.map((notice) => {
             const roster = getRosterForNotice(notice)
             const rosterIds = new Set(roster.map((p) => p.id))
